@@ -95,7 +95,12 @@
     background: #1d191b; border: 1px solid rgba(201, 160, 106, 0.3);
     color: #f0e6d3; font-size: 16px; font-family: inherit;
   }
-  input:focus { outline: none; border-color: #c9a06a; box-shadow: 0 0 0 2px rgba(201, 160, 106, 0.15); }
+  input:focus, select:focus { outline: none; border-color: #c9a06a; box-shadow: 0 0 0 2px rgba(201, 160, 106, 0.15); }
+  select {
+    width: 100%; margin-top: 6px; padding: 13px 14px;
+    background: #1d191b; border: 1px solid rgba(201, 160, 106, 0.3);
+    color: #f0e6d3; font-size: 16px; font-family: inherit; cursor: pointer;
+  }
 
   .seal {
     margin-top: 22px; padding: 18px 20px;
@@ -227,14 +232,21 @@
         <input id="name" name="Имя" type="text" placeholder="Пьер Дюбуа" required maxlength="40">
       </label>
       <label>Возраст
-        <input id="age" name="Возраст" type="number" min="20" max="70" placeholder="20" required>
+        <input id="age" name="Возраст" type="number" min="0" max="120" placeholder="0" required>
       </label>
       <label>Город
         <input id="city" name="Город" type="text" placeholder="Париж" maxlength="40">
       </label>
+      <label>Род войск
+        <select id="role" name="Род войск">
+          <option value="Пехотинец">Пехотинец</option>
+          <option value="Стрелок">Стрелок</option>
+          <option value="Кавалерист">Кавалерист</option>
+        </select>
+      </label>
       <button class="btn" id="submitBtn" type="submit">Записаться</button>
       <div class="seal" id="seal"></div>
-      <p class="fallback" id="fallback">Письмо не ушло. <a id="mailLink" href="#">Отправить напрямую с почты</a></p>
+      <p class="fallback" id="fallback">Письмо не ушло. Проверь связь и попробуй ещё раз через минуту.</p>
     </form>
   </section>
 
@@ -249,13 +261,9 @@
   var form = document.getElementById('signup');
   var seal = document.getElementById('seal');
   var fallback = document.getElementById('fallback');
-  var mailLink = document.getElementById('mailLink');
   var btn = document.getElementById('submitBtn');
 
-  var user = 'dimabolvnik62';
-  var domain = 'gmail.com';
-  var mail = user + '@' + domain;
-  var endpoint = 'https://formsubmit.co/ajax/' + mail;
+  var endpoint = 'https://formsubmit.co/ajax/b28af02b54eee45c0f953a43067a3b49';
 
   var saved = localStorage.getItem('armeeName');
   if (saved) {
@@ -269,10 +277,9 @@
     var name = document.getElementById('name').value.trim();
     var age = document.getElementById('age').value;
     var city = document.getElementById('city').value.trim();
+    var role = document.getElementById('role').value;
 
     var subject = 'Новая заявка в Великую армию';
-    var body = 'Имя: ' + name + '\nВозраст: ' + age + '\nГород: ' + (city || '-');
-    mailLink.href = 'mailto:' + mail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 
     btn.disabled = true;
     btn.textContent = 'Отправляем...';
@@ -284,6 +291,7 @@
         'Имя': name,
         'Возраст': age,
         'Город': city || '-',
+        'Род войск': role,
         '_subject': subject,
         '_template': 'table'
       })
@@ -301,7 +309,7 @@
         }
         throw new Error(res.message || 'not sent');
       }
-      seal.textContent = 'Принят в ряды: ' + name + ', ' + age + ' лет' + (city ? ', ' + city : '') + '. Заявка отправлена Императору.';
+      seal.textContent = 'Принят в ряды: ' + name + ', ' + age + ' лет' + (city ? ', ' + city : '') + '. ' + role + '. Заявка отправлена Императору.';
       seal.classList.add('on');
       fallback.classList.remove('on');
       localStorage.setItem('armeeName', name);
