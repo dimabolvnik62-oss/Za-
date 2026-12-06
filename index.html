@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Великая армия - запись в ряды</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #16131a;
+    color: #e8ddc9;
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+    background-image:
+      radial-gradient(1200px 600px at 50% -10%, rgba(201, 160, 106, 0.16), transparent 70%),
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 3px);
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+  header.hero {
+    min-height: 92vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 70px 20px 50px; position: relative;
+  }
+  .eagle { font-size: 46px; letter-spacing: 8px; color: #c9a06a; }
+  h1 {
+    margin: 14px 0 6px;
+    font-size: clamp(38px, 7vw, 84px);
+    line-height: 1.02;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #f2e3c8;
+    text-shadow: 0 6px 30px rgba(0, 0, 0, 0.65);
+  }
+  .sub {
+    margin: 10px auto 0; max-width: 620px;
+    color: #bda98a; font-size: clamp(15px, 2vw, 19px);
+    font-style: italic;
+  }
+  .rule {
+    width: 180px; height: 1px; margin: 26px auto;
+    background: linear-gradient(90deg, transparent, #c9a06a, transparent);
+  }
+  .btn {
+    display: inline-block; cursor: pointer;
+    padding: 15px 42px; border: 1px solid #c9a06a;
+    background: linear-gradient(180deg, #2a2420, #1b1715);
+    color: #f4e6cd; text-decoration: none;
+    font-size: 15px; letter-spacing: 4px; text-transform: uppercase;
+    transition: 0.25s; font-family: inherit;
+  }
+  .btn:hover {
+    background: linear-gradient(180deg, #3a3028, #241d18);
+    box-shadow: 0 0 30px rgba(201, 160, 106, 0.25);
+    transform: translateY(-1px);
+  }
+  .scroll { margin-top: 40px; font-size: 12px; letter-spacing: 3px; color: #6f6353; text-transform: uppercase; }
+
+  section { padding: 74px 0; border-top: 1px solid rgba(201, 160, 106, 0.16); }
+  h2 {
+    margin: 0 0 8px; font-size: clamp(24px, 3.4vw, 38px);
+    letter-spacing: 3px; text-transform: uppercase; color: #e9d7b6;
+  }
+  .kicker { font-size: 12px; letter-spacing: 4px; color: #8a7658; text-transform: uppercase; margin-bottom: 10px; }
+  .lead { color: #b9a88e; max-width: 720px; margin: 0 0 30px; }
+
+  .grid { display: grid; gap: 18px; }
+  .cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+  .card {
+    border: 1px solid rgba(201, 160, 106, 0.22);
+    background: linear-gradient(180deg, rgba(36, 30, 27, 0.9), rgba(22, 18, 20, 0.9));
+    padding: 24px 22px; position: relative;
+  }
+  .card h3 { margin: 0 0 10px; font-size: 19px; letter-spacing: 2px; text-transform: uppercase; color: #e6cf9f; }
+  .card p { margin: 0; color: #b3a48c; font-size: 15px; }
+
+  .money { font-size: clamp(46px, 9vw, 96px); letter-spacing: 2px; color: #f0cd8a; line-height: 1; }
+  .money small { font-size: 0.3em; letter-spacing: 4px; color: #9c8a6c; display: block; margin-top: 10px; }
+
+  .steps { display: flex; gap: 14px; align-items: stretch; }
+  .step { flex: 1; border-top: 2px solid #6e5535; padding-top: 14px; }
+  .step b { display: block; letter-spacing: 3px; text-transform: uppercase; color: #e6cf9f; font-size: 15px; margin-bottom: 6px; }
+  .step span { color: #a3947c; font-size: 14px; }
+
+  .latin { font-style: italic; color: #9c8a6c; }
+
+  form { max-width: 560px; }
+  label { display: block; margin-bottom: 16px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #9c8a6c; }
+  input {
+    width: 100%; margin-top: 6px; padding: 13px 14px;
+    background: #1d191b; border: 1px solid rgba(201, 160, 106, 0.3);
+    color: #f0e6d3; font-size: 16px; font-family: inherit;
+  }
+  input:focus { outline: none; border-color: #c9a06a; box-shadow: 0 0 0 2px rgba(201, 160, 106, 0.15); }
+
+  .seal {
+    margin-top: 22px; padding: 18px 20px;
+    border: 1px dashed rgba(201, 160, 106, 0.45);
+    color: #e6cf9f; display: none;
+  }
+  .seal.on { display: block; }
+
+  footer {
+    border-top: 1px solid rgba(201, 160, 106, 0.16);
+    padding: 28px 0 46px; text-align: center;
+    color: #6f6353; font-size: 13px; letter-spacing: 2px;
+  }
+
+  @media (max-width: 760px) {
+    .cols-3, .cols-2 { grid-template-columns: 1fr; }
+    .steps { flex-direction: column; }
+    section { padding: 54px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eagle">⚜</div>
+  <h1>Великая<br>армия</h1>
+  <p class="sub">Воззвание к призывникам. Слава, чины и жалованье 500 000 в неделю ждут храбрых.</p>
+  <div class="rule"></div>
+  <a class="btn" href="#zapis">Записаться</a>
+  <div class="scroll">листай ниже</div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <div class="kicker">Кто зовётся под знамёна</div>
+    <h2>Кто нужен</h2>
+    <p class="lead">Подойдут все, кто готов жить и умереть за Императора. Выбирай своё ремесло.</p>
+    <div class="grid cols-3">
+      <div class="card">
+        <h3>Пехотинец</h3>
+        <p>От 20 лет, без тяжких болезней, готов служить старшим.</p>
+      </div>
+      <div class="card">
+        <h3>Стрелок</h3>
+        <p>Меткий в бою, хочет быть сильнее в наступлении.</p>
+      </div>
+      <div class="card">
+        <h3>Кавалерист</h3>
+        <p>Смел и верен, мечтает об ордене и скорых подвигах.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">Жалованье</div>
+    <h2>500 000 в неделю</h2>
+    <p class="lead">Каждую неделю отдельное жалованье за верную службу. Выплачивается каждые семь дней без задержек, лично в руки золотыми монетами.</p>
+    <div class="money">500 000 <small>золотых монет в неделю</small></div>
+  </section>
+
+  <section>
+    <div class="kicker">Трофеи</div>
+    <h2>Дело выиграно - дели всё</h2>
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>Доля от добычи</h3>
+        <p>Золото, припасы и экипировка, взятые на поле боя, принадлежат храбрецу.</p>
+      </div>
+      <div class="card">
+        <h3>Награды за бой</h3>
+        <p>Добавочное жалованье за каждый выигранный бой.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">Награды</div>
+    <h2>Орден Почётного Легиона</h2>
+    <p class="lead">Высшая честь армии. Вручается за доблесть лично Императором и даёт денежное прибавление к жалованью.</p>
+  </section>
+
+  <section>
+    <div class="kicker">Карьера</div>
+    <h2>Руби чин героизмом</h2>
+    <p class="lead">В армии нет знати по праву рождения. Каждый солдат носит маршальский жезл в своём ранце.</p>
+    <div class="steps">
+      <div class="step"><b>Рядовой</b><span>Начало пути - первый шаг под знамёна.</span></div>
+      <div class="step"><b>Капрал</b><span>Смельчак в первой линии.</span></div>
+      <div class="step"><b>Маршал</b><span>Высший ранг за большие победы.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">Экипировка</div>
+    <h2>Облик бойца полностью от казны</h2>
+    <div class="grid cols-3">
+      <div class="card"><h3>Мушкет</h3><p>Надёжное оружие от казны.</p></div>
+      <div class="card"><h3>Броня</h3><p>Латы и шлем - защита в бою.</p></div>
+      <div class="card"><h3>Провиант</h3><p>Хлеб, мясо и порох - силы в пути.</p></div>
+    </div>
+    <p class="lead" style="margin-top:22px">Никаких расходов с себя - Император снабжает армию.</p>
+  </section>
+
+  <section>
+    <div class="kicker">Устав</div>
+    <h2>Закон полка</h2>
+    <div class="grid cols-2">
+      <div class="card"><h3>Приказ</h3><p>Приказ старшего - закон, споров не ведём.</p></div>
+      <div class="card"><h3>Трибунал</h3><p>Дезертирство в бою - перед трибуналом.</p></div>
+      <div class="card"><h3>Мирные жители</h3><p>Грабежи жителей строго запрещены.</p></div>
+      <div class="card"><h3>Служба</h3><p>Срок службы - до победы над врагом.</p></div>
+    </div>
+  </section>
+
+  <section id="zapis">
+    <div class="kicker">Отряд</div>
+    <h2>Вступай в ряды</h2>
+    <p class="lead">Назови себя - и считайся в списке. Офицер занесёт имя в полковую книгу.</p>
+    <form id="signup">
+      <label>Имя
+        <input id="name" type="text" placeholder="Пьер Дюбуа" required maxlength="40">
+      </label>
+      <label>Возраст
+        <input id="age" type="number" min="20" max="70" placeholder="20" required>
+      </label>
+      <label>Город
+        <input id="city" type="text" placeholder="Париж" maxlength="40">
+      </label>
+      <button class="btn" type="submit">Записаться</button>
+      <div class="seal" id="seal"></div>
+    </form>
+  </section>
+
+</div>
+
+<footer>
+  Великая армия · 1812
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('signup');
+  var seal = document.getElementById('seal');
+  var saved = localStorage.getItem('armeeName');
+  if (saved) {
+    seal.textContent = saved + ', ты уже в списках. За Императора!';
+    seal.classList.add('on');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var age = document.getElementById('age').value;
+    var city = document.getElementById('city').value.trim();
+    var text = 'Принят в ряды: ' + name + ', ' + age + ' лет';
+    if (city) text += ', ' + city;
+    text += '. Рядовой. Жалованье начислено. За Императора!';
+    seal.textContent = text;
+    seal.classList.add('on');
+    localStorage.setItem('armeeName', name);
+  });
+})();
+</script>
+</body>
+</html>
